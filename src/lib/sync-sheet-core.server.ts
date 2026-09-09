@@ -36,22 +36,30 @@ async function ensureTab(spreadsheetId: string) {
   }
 }
 
-export function parseFile(content: string): { headers: string[]; rows: string[][] } {
+const sanitizeCell = (v: unknown) =>
+  (v ?? "")
+    .toString()
+    .replace(/\uFEFF/g, "")
+    .replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "")
+    .replace(/\u00A0/g, " ")
+    .trim();
+
+export function parseFile(
+  content: string,
+  name = "",
+): { headers: string[]; rows: string[][] } {
   const clean = content.replace(/^\uFEFF/, "");
-  const lines = clean.split(/\r?\n/);
-  const dataText = lines.slice(3).join("\n");
-  const parsed = Papa.parse<string[]>(dataText, { skipEmptyLines: true });
+  const isTxt = /\.txt$/i.test(name);
+
+  const parsed = isTxt
+    ? Papa.parse<string[]>(clean, { delimiter: "\t", skipEmptyLines: true })
+    : Papa.parse<string[]>(clean.split(/\r?\n/).slice(3).join("\n"), {
+        skipEmptyLines: true,
+      });
+
   const all = parsed.data.filter((r) => Array.isArray(r) && r.length > 1);
   if (all.length === 0) return { headers: [], rows: [] };
-  const sanitizeCell = (v: unknown) =>
-    (v ?? "")
-      .toString()
-      .replace(/\uFEFF/g, "")
-      .replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "")
-      .replace(/\u00A0/g, " ")
-      .trim();
-  const sanitizeRow = (r: string[]) => r.map(sanitizeCell);
-  const [headers, ...rows] = all.map(sanitizeRow);
+  const [headers, ...rows] = all.map((r) => r.map(sanitizeCell));
   return { headers, rows };
 }
 
