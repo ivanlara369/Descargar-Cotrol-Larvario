@@ -70,7 +70,7 @@ export async function syncFiles(files: { name: string; content: string }[]) {
   let combinedHeaders: string[] = [];
   const incomingRows: string[][] = [];
   for (const f of files) {
-    const { headers, rows } = parseFile(f.content);
+    const { headers, rows } = parseFile(f.content, f.name);
     if (headers.length && !combinedHeaders.length) combinedHeaders = headers;
     for (const r of rows) incomingRows.push(r);
   }
