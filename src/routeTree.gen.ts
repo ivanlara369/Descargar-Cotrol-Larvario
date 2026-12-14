@@ -9,44 +9,24 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ViviendaRouteImport } from './routes/vivienda'
-import { Route as RociadoRouteImport } from './routes/rociado'
-import { Route as NebulizacionRouteImport } from './routes/nebulizacion'
-import { Route as LecturasRouteImport } from './routes/lecturas'
-import { Route as IntraRouteImport } from './routes/intra'
-import { Route as EntomologiaRouteImport } from './routes/entomologia'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiPublicSyncViviendaRouteImport } from './routes/api/public/sync-vivienda'
-import { Route as ApiPublicSyncRociadoRouteImport } from './routes/api/public/sync-rociado'
-import { Route as ApiPublicSyncNebulizacionRouteImport } from './routes/api/public/sync-nebulizacion'
-import { Route as ApiPublicSyncLecturasRouteImport } from './routes/api/public/sync-lecturas'
-import { Route as ApiPublicSyncLarvarioRouteImport } from './routes/api/public/sync-larvario'
-import { Route as ApiPublicSyncIntraRouteImport } from './routes/api/public/sync-intra'
+import { Route as EntomologiaRouteImport } from './routes/entomologia'
+import { Route as IntraRouteImport } from './routes/intra'
+import { Route as LecturasRouteImport } from './routes/lecturas'
+import { Route as NebulizacionRouteImport } from './routes/nebulizacion'
+import { Route as RociadoRouteImport } from './routes/rociado'
+import { Route as ViviendaRouteImport } from './routes/vivienda'
 import { Route as ApiPublicSyncEntomologiaRouteImport } from './routes/api/public/sync-entomologia'
+import { Route as ApiPublicSyncIntraRouteImport } from './routes/api/public/sync-intra'
+import { Route as ApiPublicSyncLarvarioRouteImport } from './routes/api/public/sync-larvario'
+import { Route as ApiPublicSyncLecturasRouteImport } from './routes/api/public/sync-lecturas'
+import { Route as ApiPublicSyncNebulizacionRouteImport } from './routes/api/public/sync-nebulizacion'
+import { Route as ApiPublicSyncRociadoRouteImport } from './routes/api/public/sync-rociado'
+import { Route as ApiPublicSyncViviendaRouteImport } from './routes/api/public/sync-vivienda'
 
-const ViviendaRoute = ViviendaRouteImport.update({
-  id: '/vivienda',
-  path: '/vivienda',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RociadoRoute = RociadoRouteImport.update({
-  id: '/rociado',
-  path: '/rociado',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NebulizacionRoute = NebulizacionRouteImport.update({
-  id: '/nebulizacion',
-  path: '/nebulizacion',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LecturasRoute = LecturasRouteImport.update({
-  id: '/lecturas',
-  path: '/lecturas',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IntraRoute = IntraRouteImport.update({
-  id: '/intra',
-  path: '/intra',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EntomologiaRoute = EntomologiaRouteImport.update({
@@ -54,40 +34,29 @@ const EntomologiaRoute = EntomologiaRouteImport.update({
   path: '/entomologia',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const IntraRoute = IntraRouteImport.update({
+  id: '/intra',
+  path: '/intra',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicSyncViviendaRoute = ApiPublicSyncViviendaRouteImport.update({
-  id: '/api/public/sync-vivienda',
-  path: '/api/public/sync-vivienda',
+const LecturasRoute = LecturasRouteImport.update({
+  id: '/lecturas',
+  path: '/lecturas',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicSyncRociadoRoute = ApiPublicSyncRociadoRouteImport.update({
-  id: '/api/public/sync-rociado',
-  path: '/api/public/sync-rociado',
+const NebulizacionRoute = NebulizacionRouteImport.update({
+  id: '/nebulizacion',
+  path: '/nebulizacion',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicSyncNebulizacionRoute =
-  ApiPublicSyncNebulizacionRouteImport.update({
-    id: '/api/public/sync-nebulizacion',
-    path: '/api/public/sync-nebulizacion',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicSyncLecturasRoute = ApiPublicSyncLecturasRouteImport.update({
-  id: '/api/public/sync-lecturas',
-  path: '/api/public/sync-lecturas',
+const RociadoRoute = RociadoRouteImport.update({
+  id: '/rociado',
+  path: '/rociado',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicSyncLarvarioRoute = ApiPublicSyncLarvarioRouteImport.update({
-  id: '/api/public/sync-larvario',
-  path: '/api/public/sync-larvario',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPublicSyncIntraRoute = ApiPublicSyncIntraRouteImport.update({
-  id: '/api/public/sync-intra',
-  path: '/api/public/sync-intra',
+const ViviendaRoute = ViviendaRouteImport.update({
+  id: '/vivienda',
+  path: '/vivienda',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicSyncEntomologiaRoute =
@@ -96,6 +65,37 @@ const ApiPublicSyncEntomologiaRoute =
     path: '/api/public/sync-entomologia',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicSyncIntraRoute = ApiPublicSyncIntraRouteImport.update({
+  id: '/api/public/sync-intra',
+  path: '/api/public/sync-intra',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSyncLarvarioRoute = ApiPublicSyncLarvarioRouteImport.update({
+  id: '/api/public/sync-larvario',
+  path: '/api/public/sync-larvario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSyncLecturasRoute = ApiPublicSyncLecturasRouteImport.update({
+  id: '/api/public/sync-lecturas',
+  path: '/api/public/sync-lecturas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSyncNebulizacionRoute =
+  ApiPublicSyncNebulizacionRouteImport.update({
+    id: '/api/public/sync-nebulizacion',
+    path: '/api/public/sync-nebulizacion',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicSyncRociadoRoute = ApiPublicSyncRociadoRouteImport.update({
+  id: '/api/public/sync-rociado',
+  path: '/api/public/sync-rociado',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSyncViviendaRoute = ApiPublicSyncViviendaRouteImport.update({
+  id: '/api/public/sync-vivienda',
+  path: '/api/public/sync-vivienda',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -216,39 +216,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/vivienda': {
-      id: '/vivienda'
-      path: '/vivienda'
-      fullPath: '/vivienda'
-      preLoaderRoute: typeof ViviendaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/rociado': {
-      id: '/rociado'
-      path: '/rociado'
-      fullPath: '/rociado'
-      preLoaderRoute: typeof RociadoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/nebulizacion': {
-      id: '/nebulizacion'
-      path: '/nebulizacion'
-      fullPath: '/nebulizacion'
-      preLoaderRoute: typeof NebulizacionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lecturas': {
-      id: '/lecturas'
-      path: '/lecturas'
-      fullPath: '/lecturas'
-      preLoaderRoute: typeof LecturasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/intra': {
-      id: '/intra'
-      path: '/intra'
-      fullPath: '/intra'
-      preLoaderRoute: typeof IntraRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/entomologia': {
@@ -258,46 +230,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EntomologiaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/intra': {
+      id: '/intra'
+      path: '/intra'
+      fullPath: '/intra'
+      preLoaderRoute: typeof IntraRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/sync-vivienda': {
-      id: '/api/public/sync-vivienda'
-      path: '/api/public/sync-vivienda'
-      fullPath: '/api/public/sync-vivienda'
-      preLoaderRoute: typeof ApiPublicSyncViviendaRouteImport
+    '/lecturas': {
+      id: '/lecturas'
+      path: '/lecturas'
+      fullPath: '/lecturas'
+      preLoaderRoute: typeof LecturasRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/sync-rociado': {
-      id: '/api/public/sync-rociado'
-      path: '/api/public/sync-rociado'
-      fullPath: '/api/public/sync-rociado'
-      preLoaderRoute: typeof ApiPublicSyncRociadoRouteImport
+    '/nebulizacion': {
+      id: '/nebulizacion'
+      path: '/nebulizacion'
+      fullPath: '/nebulizacion'
+      preLoaderRoute: typeof NebulizacionRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/sync-nebulizacion': {
-      id: '/api/public/sync-nebulizacion'
-      path: '/api/public/sync-nebulizacion'
-      fullPath: '/api/public/sync-nebulizacion'
-      preLoaderRoute: typeof ApiPublicSyncNebulizacionRouteImport
+    '/rociado': {
+      id: '/rociado'
+      path: '/rociado'
+      fullPath: '/rociado'
+      preLoaderRoute: typeof RociadoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/sync-lecturas': {
-      id: '/api/public/sync-lecturas'
-      path: '/api/public/sync-lecturas'
-      fullPath: '/api/public/sync-lecturas'
-      preLoaderRoute: typeof ApiPublicSyncLecturasRouteImport
+    '/vivienda': {
+      id: '/vivienda'
+      path: '/vivienda'
+      fullPath: '/vivienda'
+      preLoaderRoute: typeof ViviendaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/sync-larvario': {
-      id: '/api/public/sync-larvario'
-      path: '/api/public/sync-larvario'
-      fullPath: '/api/public/sync-larvario'
-      preLoaderRoute: typeof ApiPublicSyncLarvarioRouteImport
+    '/api/public/sync-entomologia': {
+      id: '/api/public/sync-entomologia'
+      path: '/api/public/sync-entomologia'
+      fullPath: '/api/public/sync-entomologia'
+      preLoaderRoute: typeof ApiPublicSyncEntomologiaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/sync-intra': {
@@ -307,11 +279,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSyncIntraRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/sync-entomologia': {
-      id: '/api/public/sync-entomologia'
-      path: '/api/public/sync-entomologia'
-      fullPath: '/api/public/sync-entomologia'
-      preLoaderRoute: typeof ApiPublicSyncEntomologiaRouteImport
+    '/api/public/sync-larvario': {
+      id: '/api/public/sync-larvario'
+      path: '/api/public/sync-larvario'
+      fullPath: '/api/public/sync-larvario'
+      preLoaderRoute: typeof ApiPublicSyncLarvarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/sync-lecturas': {
+      id: '/api/public/sync-lecturas'
+      path: '/api/public/sync-lecturas'
+      fullPath: '/api/public/sync-lecturas'
+      preLoaderRoute: typeof ApiPublicSyncLecturasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/sync-nebulizacion': {
+      id: '/api/public/sync-nebulizacion'
+      path: '/api/public/sync-nebulizacion'
+      fullPath: '/api/public/sync-nebulizacion'
+      preLoaderRoute: typeof ApiPublicSyncNebulizacionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/sync-rociado': {
+      id: '/api/public/sync-rociado'
+      path: '/api/public/sync-rociado'
+      fullPath: '/api/public/sync-rociado'
+      preLoaderRoute: typeof ApiPublicSyncRociadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/sync-vivienda': {
+      id: '/api/public/sync-vivienda'
+      path: '/api/public/sync-vivienda'
+      fullPath: '/api/public/sync-vivienda'
+      preLoaderRoute: typeof ApiPublicSyncViviendaRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
