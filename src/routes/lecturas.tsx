@@ -109,6 +109,15 @@ function LecturasPage() {
           >
             {loading ? "Sincronizando..." : "Sincronizar a Google Sheets"}
           </button>
+
+          <a
+            href="https://docs.google.com/spreadsheets/d/1MZ9vXFvZRQpEvhPeeIxUYURCJe9BBl1w9-xuE9KRpzM/edit"
+            target="_blank"
+            rel="noreferrer"
+            className="mt-6 inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+          >
+            Abrir Google Sheets
+          </a>
         </form>
 
         {error && (
